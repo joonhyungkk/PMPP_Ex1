@@ -18,3 +18,15 @@ add_executable(matmul
 )
 
 set_target_properties(matmul PROPERTIES CUDA_ARCHITECTURES "75")
+
+# Unit test executable for parallel code verification
+add_executable(test_parallel
+	test_parallel.cu
+	matmul.cu
+	matrix.cu
+	test.cc
+	mul_cpu.cc
+	mul_gpu.cu
+)
+
+set_target_properties(test_parallel PROPERTIES CUDA_ARCHITECTURES "75")
